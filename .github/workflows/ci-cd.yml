@@ -24,11 +24,8 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Train model (if model.pkl missing)
-        run: |
-          if [ ! -f model.pkl ]; then
-            python train_model.py
-          fi
+      - name: Train model
+        run: python train_model.py
 
       - name: Verify model loads
         run: |
